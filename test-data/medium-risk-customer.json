@@ -1,0 +1,22 @@
+{
+  "customerID": "MEDIUM-RISK-001",
+  "gender": "Male",
+  "seniorCitizen": 0,
+  "partner": "Yes",
+  "dependents": "No",
+  "tenure": 18,
+  "phoneService": "Yes",
+  "multipleLines": "Yes",
+  "internetService": "Fiber optic",
+  "onlineSecurity": "Yes",
+  "onlineBackup": "No",
+  "deviceProtection": "No",
+  "techSupport": "Yes",
+  "streamingTV": "Yes",
+  "streamingMovies": "Yes",
+  "contract": "One year",
+  "paperlessBilling": "Yes",
+  "paymentMethod": "Credit card (automatic)",
+  "monthlyCharges": 70.00,
+  "totalCharges": 1260.00
+}

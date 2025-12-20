@@ -1,0 +1,22 @@
+{
+  "customerID": "HIGH-RISK-001",
+  "gender": "Female",
+  "seniorCitizen": 0,
+  "partner": "Yes",
+  "dependents": "No",
+  "tenure": 3,
+  "phoneService": "Yes",
+  "multipleLines": "No",
+  "internetService": "Fiber optic",
+  "onlineSecurity": "No",
+  "onlineBackup": "No",
+  "deviceProtection": "No",
+  "techSupport": "No",
+  "streamingTV": "Yes",
+  "streamingMovies": "Yes",
+  "contract": "Month-to-month",
+  "paperlessBilling": "Yes",
+  "paymentMethod": "Electronic check",
+  "monthlyCharges": 89.50,
+  "totalCharges": 268.50
+}

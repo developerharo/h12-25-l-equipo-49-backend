@@ -1,0 +1,22 @@
+{
+  "customerID": "LOW-RISK-001",
+  "gender": "Female",
+  "seniorCitizen": 1,
+  "partner": "Yes",
+  "dependents": "Yes",
+  "tenure": 65,
+  "phoneService": "Yes",
+  "multipleLines": "Yes",
+  "internetService": "DSL",
+  "onlineSecurity": "Yes",
+  "onlineBackup": "Yes",
+  "deviceProtection": "Yes",
+  "techSupport": "Yes",
+  "streamingTV": "No",
+  "streamingMovies": "No",
+  "contract": "Two year",
+  "paperlessBilling": "No",
+  "paymentMethod": "Bank transfer (automatic)",
+  "monthlyCharges": 55.00,
+  "totalCharges": 3575.00
+}

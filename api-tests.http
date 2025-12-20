@@ -1,0 +1,254 @@
+### ============================================
+### ChurnInsight API - Tests
+### Archivo de pruebas para REST Client (VSCode)
+### ============================================
+
+### Variables
+@baseUrl = http://localhost:8080
+@apiVersion = v1
+
+### ============================================
+### 1. HEALTH CHECK - Verificar que la API está funcionando
+### ============================================
+GET {{baseUrl}}/api/{{apiVersion}}/health
+Content-Type: application/json
+
+###
+
+### ============================================
+### 2. PREDICCIÓN - Cliente de ALTO RIESGO 🔴
+### Características:
+### - Tenure bajo (3 meses)
+### - Contrato mes a mes
+### - Sin servicios adicionales
+### - Cargo alto
+### Resultado esperado: probability >= 0.70
+### ============================================
+POST {{baseUrl}}/api/{{apiVersion}}/predict
+Content-Type: application/json
+
+{
+  "customerID": "HIGH-RISK-001",
+  "gender": "Female",
+  "seniorCitizen": 0,
+  "partner": "Yes",
+  "dependents": "No",
+  "tenure": 3,
+  "phoneService": "Yes",
+  "multipleLines": "No",
+  "internetService": "Fiber optic",
+  "onlineSecurity": "No",
+  "onlineBackup": "No",
+  "deviceProtection": "No",
+  "techSupport": "No",
+  "streamingTV": "Yes",
+  "streamingMovies": "Yes",
+  "contract": "Month-to-month",
+  "paperlessBilling": "Yes",
+  "paymentMethod": "Electronic check",
+  "monthlyCharges": 89.50,
+  "totalCharges": 268.50
+}
+
+###
+
+### ============================================
+### 3. PREDICCIÓN - Cliente de BAJO RIESGO 🟢
+### Características:
+### - Tenure alto (65 meses)
+### - Contrato de 2 años
+### - Con servicios adicionales
+### - Cliente leal
+### Resultado esperado: probability <= 0.30
+### ============================================
+POST {{baseUrl}}/api/{{apiVersion}}/predict
+Content-Type: application/json
+
+{
+  "customerID": "LOW-RISK-001",
+  "gender": "Female",
+  "seniorCitizen": 1,
+  "partner": "Yes",
+  "dependents": "Yes",
+  "tenure": 65,
+  "phoneService": "Yes",
+  "multipleLines": "Yes",
+  "internetService": "DSL",
+  "onlineSecurity": "Yes",
+  "onlineBackup": "Yes",
+  "deviceProtection": "Yes",
+  "techSupport": "Yes",
+  "streamingTV": "No",
+  "streamingMovies": "No",
+  "contract": "Two year",
+  "paperlessBilling": "No",
+  "paymentMethod": "Bank transfer (automatic)",
+  "monthlyCharges": 55.00,
+  "totalCharges": 3575.00
+}
+
+###
+
+### ============================================
+### 4. PREDICCIÓN - Cliente de RIESGO MEDIO 🟡
+### Características:
+### - Tenure medio (18 meses)
+### - Contrato de 1 año
+### - Algunos servicios
+### Resultado esperado: probability entre 0.30-0.60
+### ============================================
+POST {{baseUrl}}/api/{{apiVersion}}/predict
+Content-Type: application/json
+
+{
+  "customerID": "MEDIUM-RISK-001",
+  "gender": "Male",
+  "seniorCitizen": 0,
+  "partner": "Yes",
+  "dependents": "No",
+  "tenure": 18,
+  "phoneService": "Yes",
+  "multipleLines": "Yes",
+  "internetService": "Fiber optic",
+  "onlineSecurity": "Yes",
+  "onlineBackup": "No",
+  "deviceProtection": "No",
+  "techSupport": "Yes",
+  "streamingTV": "Yes",
+  "streamingMovies": "Yes",
+  "contract": "One year",
+  "paperlessBilling": "Yes",
+  "paymentMethod": "Credit card (automatic)",
+  "monthlyCharges": 70.00,
+  "totalCharges": 1260.00
+}
+
+###
+
+### ============================================
+### 5. PREDICCIÓN - Cliente Nuevo con Contrato Largo 🟡
+### Test: ¿Qué pesa más? Tenure bajo vs Contrato largo
+### ============================================
+POST {{baseUrl}}/api/{{apiVersion}}/predict
+Content-Type: application/json
+
+{
+  "customerID": "EDGE-CASE-001",
+  "gender": "Male",
+  "seniorCitizen": 0,
+  "partner": "Yes",
+  "dependents": "Yes",
+  "tenure": 2,
+  "phoneService": "Yes",
+  "multipleLines": "No",
+  "internetService": "DSL",
+  "onlineSecurity": "Yes",
+  "onlineBackup": "Yes",
+  "deviceProtection": "Yes",
+  "techSupport": "Yes",
+  "streamingTV": "No",
+  "streamingMovies": "No",
+  "contract": "Two year",
+  "paperlessBilling": "No",
+  "paymentMethod": "Bank transfer (automatic)",
+  "monthlyCharges": 45.00,
+  "totalCharges": 90.00
+}
+
+###
+
+### ============================================
+### 6. PREDICCIÓN - Cliente Antiguo con Contrato Mes a Mes 🟡
+### Test: Cliente leal pero sin compromiso
+### ============================================
+POST {{baseUrl}}/api/{{apiVersion}}/predict
+Content-Type: application/json
+
+{
+  "customerID": "EDGE-CASE-002",
+  "gender": "Female",
+  "seniorCitizen": 1,
+  "partner": "No",
+  "dependents": "No",
+  "tenure": 55,
+  "phoneService": "Yes",
+  "multipleLines": "Yes",
+  "internetService": "Fiber optic",
+  "onlineSecurity": "Yes",
+  "onlineBackup": "Yes",
+  "deviceProtection": "Yes",
+  "techSupport": "Yes",
+  "streamingTV": "Yes",
+  "streamingMovies": "Yes",
+  "contract": "Month-to-month",
+  "paperlessBilling": "Yes",
+  "paymentMethod": "Credit card (automatic)",
+  "monthlyCharges": 105.00,
+  "totalCharges": 5775.00
+}
+
+###
+
+### ============================================
+### 7. PREDICCIÓN - Datos Mínimos
+### Test: Cliente con servicios básicos mínimos
+### ============================================
+POST {{baseUrl}}/api/{{apiVersion}}/predict
+Content-Type: application/json
+
+{
+  "customerID": "MINIMAL-001",
+  "gender": "Female",
+  "seniorCitizen": 0,
+  "partner": "No",
+  "dependents": "No",
+  "tenure": 1,
+  "phoneService": "No",
+  "multipleLines": "No phone service",
+  "internetService": "No",
+  "onlineSecurity": "No internet service",
+  "onlineBackup": "No internet service",
+  "deviceProtection": "No internet service",
+  "techSupport": "No internet service",
+  "streamingTV": "No internet service",
+  "streamingMovies": "No internet service",
+  "contract": "Month-to-month",
+  "paperlessBilling": "Yes",
+  "paymentMethod": "Mailed check",
+  "monthlyCharges": 20.00,
+  "totalCharges": 20.00
+}
+
+###
+
+### ============================================
+### 8. PREDICCIÓN - Cliente Premium Todo Incluido
+### Test: Cliente con todos los servicios
+### ============================================
+POST {{baseUrl}}/api/{{apiVersion}}/predict
+Content-Type: application/json
+
+{
+  "customerID": "PREMIUM-001",
+  "gender": "Male",
+  "seniorCitizen": 0,
+  "partner": "Yes",
+  "dependents": "Yes",
+  "tenure": 72,
+  "phoneService": "Yes",
+  "multipleLines": "Yes",
+  "internetService": "Fiber optic",
+  "onlineSecurity": "Yes",
+  "onlineBackup": "Yes",
+  "deviceProtection": "Yes",
+  "techSupport": "Yes",
+  "streamingTV": "Yes",
+  "streamingMovies": "Yes",
+  "contract": "Two year",
+  "paperlessBilling": "No",
+  "paymentMethod": "Bank transfer (automatic)",
+  "monthlyCharges": 118.75,
+  "totalCharges": 8550.00
+}
+
+###
