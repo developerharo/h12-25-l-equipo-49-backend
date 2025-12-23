@@ -19,7 +19,7 @@ import java.time.LocalDateTime;
  * - POST /api/v1/predict - Realiza una predicción de churn
  * - GET /api/v1/health - Verifica el estado del servicio
  * 
- * @author ChurnInsight Team
+ * @author H12-25-L-Equipo-49
  * @version 1.0
  */
 @RestController
